@@ -5,16 +5,34 @@ patches below. See `docs/MAINTAINING.md` for how this is kept up to date.
 
 | Series | WCH release | Package | Upstream commit | Mirrors | Files | Patches |
 |---|---|---|---|---|---|---|
-| ch32l10x | **V1.2** | CH32L103EVT.ZIP | openwch/ch32l103 `264ec45` | `FreeRTOS/FreeRTOS` | 38 | 0 |
-| ch32v10x | **V2.3** | CH32V103EVT.ZIP | openwch/ch32v103 `14b5f06` | `FreeRTOS/FreeRTOS/FreeRTOS` | 38 | 0 |
-| ch32v20x | **2023-02-01** | CH32V20xEVT.ZIP | openwch/ch32v20x `b79c6ac` | `FreeRTOS/FreeRTOS` | 38 | 0 |
-| ch32v30x | **2023-05-26** | CH32V307EVT.ZIP | openwch/ch32v307 `7ec2dd5` | `FreeRTOS/FreeRTOS/FreeRTOS` | 38 | 0 |
-| ch32v4x7 | **V1.3** | CH32V407EVT.ZIP | openwch/ch32v407_ch32v467 `3229683` | `CPU/OS/FreeRTOS/FreeRTOS_Core/FreeRTOS` (without `.gitmodules`) | 37 | 0 |
-| ch32x035 | **V1.3** | CH32X035EVT.ZIP | openwch/ch32x035 `a518ec0` | `FreeRTOS/FreeRTOS` | 38 | 0 |
+| ch32l10x | **V2.1** | CH32L103EVT.ZIP | openwch/ch32l103 `bcef80d` | `FreeRTOS/FreeRTOS` | 38 | 0 |
+| ch32v10x | **V2.8** | CH32V103EVT.ZIP | openwch/ch32v103 `2c29cbd` | `FreeRTOS/FreeRTOS/FreeRTOS` | 38 | 0 |
+| ch32v20x | **V2.5** | CH32V20xEVT.ZIP | openwch/ch32v20x `284c257` | `FreeRTOS/FreeRTOS_Core/FreeRTOS` | 38 | 0 |
+| ch32v30x | **V3.2** | CH32V307EVT.ZIP | openwch/ch32v307 `39c03f8` | `FreeRTOS/FreeRTOS_Core/FreeRTOS` | 38 | 0 |
+| ch32v4x7 | **V1.5** | CH32V407EVT.ZIP | openwch/ch32v407_ch32v467 `136144c` | `CPU/OS/FreeRTOS/FreeRTOS_Core/FreeRTOS` (without `.gitmodules`) | 37 | 0 |
+| ch32x035 | **V2.2** | CH32X035EVT.ZIP | openwch/ch32x035 `63c94c3` | `FreeRTOS/FreeRTOS_Core/FreeRTOS` | 38 | 0 |
 | ch32x3x5 | **V1.2** | CH32X315EVT.ZIP | openwch/ch32x315 `d1f25a1` | `CPU/OS/FreeRTOS/FreeRTOS` | 42 | 0 |
-| ch585 | **V1.6** | CH585EVT.ZIP | openwch/ch585 `3ce6015` | `FreeRTOS/FreeRTOS` (without `portable/MemMang/heap_1.c`, `portable/MemMang/heap_2.c`, `portable/MemMang/heap_3.c`, `portable/MemMang/heap_5.c`)<br>`FreeRTOS/Startup/Startup_CH585_FreeRTOS.S` | 32 | 0 |
-| ch58x | **V1.6** | CH583EVT.ZIP | openwch/ch583 `182b128` | `FreeRTOS/FreeRTOS` (without `portable/FreeRTOSConfig.h`)<br>`FreeRTOS/Startup/startup_CH583.S` | 32 | 0 |
-| ch59x | **V1.6** | CH592EVT.ZIP | openwch/ch592 `83967eb` | `FreeRTOS/FreeRTOS` (without `FreeRTOSConfig.h`, `portable/MemMang/heap_1.c`, `portable/MemMang/heap_2.c`, `portable/MemMang/heap_3.c`, `portable/MemMang/heap_5.c`)<br>`FreeRTOS/Startup/startup_CH592.S` | 31 | 0 |
+| ch585 | **V1.9** | CH585EVT.ZIP | openwch/ch585 `bd4cc37` | `FreeRTOS/FreeRTOS` (without `FreeRTOSConfig.h`, `portable/FreeRTOSConfig.h`, `portable/MemMang/heap_1.c`, `portable/MemMang/heap_2.c`, `portable/MemMang/heap_3.c`, `portable/MemMang/heap_5.c`)<br>`FreeRTOS/Startup/Startup_CH585_FreeRTOS.S` | 31 | 0 |
+| ch58x | **V2.4** | CH583EVT.ZIP | openwch/ch583 `bd508ad` | `FreeRTOS/FreeRTOS` (without `FreeRTOSConfig.h`, `portable/FreeRTOSConfig.h`, `portable/MemMang/heap_1.c`, `portable/MemMang/heap_2.c`, `portable/MemMang/heap_3.c`, `portable/MemMang/heap_5.c`)<br>`FreeRTOS/Startup/startup_CH583.S` | 32 | 0 |
+| ch59x | **V1.9** | CH592EVT.ZIP | openwch/ch592 `d839fa1` | `FreeRTOS/FreeRTOS` (without `FreeRTOSConfig.h`, `portable/FreeRTOSConfig.h`, `portable/MemMang/heap_1.c`, `portable/MemMang/heap_2.c`, `portable/MemMang/heap_3.c`, `portable/MemMang/heap_5.c`)<br>`FreeRTOS/Startup/Startup_CH592_FreeRTOS.S` | 31 | 0 |
+| ch643 | **V2.2** | CH643EVT.ZIP | openwch/ch643 `6460fed` | `FreeRTOS/FreeRTOS_Core/FreeRTOS` (without `.gitmodules`) | 37 | 0 |
+| ch32h417 | **V1.8** | CH32H417EVT.ZIP | openwch/ch32h417 `44155a4` | `CPU/OS/FreeRTOS/FreeRTOS_Core/V3F/FreeRTOS` (without `.gitattributes`)<br>`CPU/OS/FreeRTOS/FreeRTOS_Core/V5F/FreeRTOS` (without `.gitattributes`) | 82 | 0 |
+
+## Updates
+
+| Series | From | To | Notes |
+|---|---|---|---|
+| ch32l10x | V1.2 | V2.1 |  |
+| ch32v10x | V2.3 | V2.8 |  |
+| ch32v20x | 2023-02-01 | V2.5 |  |
+| ch32v30x | 2023-05-26 | V3.2 |  |
+| ch32v4x7 | V1.3 | V1.5 |  |
+| ch32x035 | V1.3 | V2.2 |  |
+| ch585 | V1.6 | V1.9 | FreeRTOS 10.5.1 â†’ 11.3.0 |
+| ch58x | V1.6 | V2.4 | FreeRTOS 10.4.6 â†’ 10.5.1 |
+| ch59x | V1.6 | V1.9 | FreeRTOS 10.5.1 â†’ 11.3.0 |
+| ch643 | â€“ | V2.2 | new |
+| ch32h417 | â€“ | V1.8 | new: one port per core, `_v3f` and `_v5f` |
 
 ## Our changes
 
