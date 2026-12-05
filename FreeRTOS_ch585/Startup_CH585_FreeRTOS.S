@@ -3,7 +3,7 @@
  * Author             : WCH
  * Version            : V1.0.0
  * Date               : 2024/08/13
- * Description        : CH585 FreeRTOSÆô¶¯ÎÄ¼ş
+ * Description        : CH585 FreeRTOSå¯åŠ¨æ–‡ä»¶
  *********************************************************************************
  * Copyright (c) 2024 Nanjing Qinheng Microelectronics Co., Ltd.
  * Attention: This software (modified or not) and binary are used for
@@ -237,22 +237,22 @@ __highcode_init:
 	addi a0, a0, 4
 	bltu a0, a1, 1b
 2:
-	/* ÓÃ»§Ä£Ê½ÖĞ¶ÏÊ¹ÄÜ */
-	/*li t0, 0x25*/ /*Ô¤È¡Ê¹ÄÜ*/
+	/* ç”¨æˆ·æ¨¡å¼ä¸­æ–­ä½¿èƒ½ */
+	/*li t0, 0x25*/ /*é¢„å–ä½¿èƒ½*/
 	li t0, 0x25
 	csrw 0xbc0, t0
 
-	/* ´ò¿ªÓ²¼şÑ¹Õ»£¬¹Ø±ÕÖĞ¶ÏÇ¶Ì×£¬ÔÚÖĞ¶Ïº¯ÊıÈë¿Ú´¦ÔÙ´ò¿ªÖĞ¶ÏÇ¶Ì× */
+	/* æ‰“å¼€ç¡¬ä»¶å‹æ ˆï¼Œå…³é—­ä¸­æ–­åµŒå¥—ï¼Œåœ¨ä¸­æ–­å‡½æ•°å…¥å£å¤„å†æ‰“å¼€ä¸­æ–­åµŒå¥— */
 	li t0, 0x3
 	csrw 0x804, t0
 	li t0, 0
 	csrw 0xbc1, t0
 
-	/* Ê¹ÓÃ»úÆ÷Ä£Ê½£¬ÔÚfreertosÖĞ´ò¿ªÖĞ¶Ï */
+	/* ä½¿ç”¨æœºå™¨æ¨¡å¼ï¼Œåœ¨freertosä¸­æ‰“å¼€ä¸­æ–­ */
     li t0, 0x1800
     csrw mstatus, t0
 
-	/* ÅäÖÃÏµÍ³Òì³£¼°ÖĞ¶ÏÏòÁ¿±í£¬ÓÃ»§ÕæÕıÊ¹ÓÃµÄÏòÁ¿±íÔÚÍ³Ò»Èë¿Ú unified_interrupt_entry ÖĞ´¦Àí */
+	/* é…ç½®ç³»ç»Ÿå¼‚å¸¸åŠä¸­æ–­å‘é‡è¡¨ï¼Œç”¨æˆ·çœŸæ­£ä½¿ç”¨çš„å‘é‡è¡¨åœ¨ç»Ÿä¸€å…¥å£ unified_interrupt_entry ä¸­å¤„ç† */
 	la t0, _vector_base
     ori t0, t0, 3
 	csrw mtvec, t0
