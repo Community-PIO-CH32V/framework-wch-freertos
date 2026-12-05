@@ -1,5 +1,5 @@
 /********************************** (C) COPYRIGHT *******************************
- * File Name          : startup_CH59x.s
+ * File Name          : Startup_CH592_FreeRTOS.S
  * Author             : WCH
  * Version            : V1.0.1
  * Date               : 2023/10/25
