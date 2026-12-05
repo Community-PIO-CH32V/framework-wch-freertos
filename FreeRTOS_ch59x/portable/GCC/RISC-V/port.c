@@ -3,7 +3,7 @@
  * Author             : WCH
  * Version            : V1.0
  * Date               : 2023/10/25
- * Description        : WCH Qingke V4C FreeRTOS移植汇编接口
+ * Description        : WCH Qingke V4C FreeRTOS绉绘姹囩紪鎺ュ彛
  * Copyright (c) 2021 Nanjing Qinheng Microelectronics Co., Ltd.
  * SPDX-License-Identifier: Apache-2.0
  *******************************************************************************/
@@ -20,6 +20,10 @@
 
 /* Standard includes. */
 #include "string.h"
+
+/* Nesting count of the critical sections; interrupts are re-enabled only when
+the outermost critical section is exited. */
+static UBaseType_t uxCriticalNesting = 0;
 
 /* Let the user override the pre-loading of the initial LR with the address of
 prvTaskExitError() in case it messes up unwinding of the stack in the
@@ -86,8 +90,8 @@ extern void SysTick_Handler( void );
 /* just for wch's systick, don't have mtime */
 void vPortSetupTimerInterrupt( void )
 {
-    SetVTFIRQ((uint32_t)SW_Handler, SWI_IRQn, 0, ENABLE);                   /* 提升任务切换速度，不从统一入口执行，在处理期间不可中断嵌套 */
-    SetVTFIRQ((uint32_t)SysTick_Handler, SysTick_IRQn, 1, ENABLE);          /* 提升systick中断速度，不从统一入口执行，在处理期间不可中断嵌套 */
+    SetVTFIRQ((uint32_t)SW_Handler, SWI_IRQn, 0, ENABLE);                   /* 鎻愬崌浠诲姟鍒囨崲閫熷害锛屼笉浠庣粺涓�鍏ュ彛鎵ц锛屽湪澶勭悊鏈熼棿涓嶅彲涓柇宓屽 */
+    SetVTFIRQ((uint32_t)SysTick_Handler, SysTick_IRQn, 1, ENABLE);          /* 鎻愬崌systick涓柇閫熷害锛屼笉浠庣粺涓�鍏ュ彛鎵ц锛屽湪澶勭悊鏈熼棿涓嶅彲涓柇宓屽 */
 
     /* set software is lowest priority */
     PFIC_SetPriority(SWI_IRQn, 0xf0);
@@ -137,8 +141,9 @@ extern void xPortStartFirstTask( void );
 	}
 
     /* Initialise the critical nesting count ready for the first task. */
-	xPortStartFirstTask();
+    uxCriticalNesting = 0;
 
+    xPortStartFirstTask();
 	/* Should not get here as after calling xPortStartFirstTask() only tasks
 	should be executing. */
 	return pdFAIL;
@@ -168,11 +173,17 @@ __HIGH_CODE
 void vPortEnterCritical( void )
 {
     portDISABLE_INTERRUPTS();
+    uxCriticalNesting++;
 }
 
 /*-----------------------------------------------------------*/
 __HIGH_CODE
 void vPortExitCritical( void )
 {
-    portENABLE_INTERRUPTS();
+    configASSERT( uxCriticalNesting );
+    uxCriticalNesting--;
+    if( uxCriticalNesting == 0 )
+    {
+        portENABLE_INTERRUPTS();
+    }
 }
