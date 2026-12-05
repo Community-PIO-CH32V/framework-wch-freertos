@@ -28,11 +28,11 @@ patches below. See `docs/MAINTAINING.md` for how this is kept up to date.
 | ch32v30x | 2023-05-26 | V3.2 |  |
 | ch32v4x7 | V1.3 | V1.5 |  |
 | ch32x035 | V1.3 | V2.2 |  |
-| ch585 | V1.6 | V1.9 | FreeRTOS 10.5.1 â†’ 11.3.0 |
-| ch58x | V1.6 | V2.4 | FreeRTOS 10.4.6 â†’ 10.5.1 |
-| ch59x | V1.6 | V1.9 | FreeRTOS 10.5.1 â†’ 11.3.0 |
-| ch643 | â€“ | V2.2 | new |
-| ch32h417 | â€“ | V1.8 | new: one port per core, `_v3f` and `_v5f` |
+| ch585 | V1.6 | V1.9 | FreeRTOS 10.5.1 → 11.3.0 |
+| ch58x | V1.6 | V2.4 | FreeRTOS 10.4.6 → 10.5.1 |
+| ch59x | V1.6 | V1.9 | FreeRTOS 10.5.1 → 11.3.0 |
+| ch643 | – | V2.2 | new |
+| ch32h417 | – | V1.8 | new: one port per core, `_v3f` and `_v5f` |
 
 ## Our changes
 
