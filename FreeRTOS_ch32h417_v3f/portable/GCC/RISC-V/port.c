@@ -239,13 +239,11 @@ void vPortEndScheduler( void )
     }
 }
 /*-----------------------------------------------------------*/
-void SysTick0_Handler(void) __attribute__((interrupt()));
 
-void SysTick0_Handler( void )
+INT_STACK_IRQ_HANDLER(SysTick0_Handler)
 {
 
 
-    GET_INT_SP();
     portDISABLE_INTERRUPTS();
     SysTick0->ISR &= ~(1<<0);
     if( xTaskIncrementTick() != pdFALSE )
@@ -253,7 +251,6 @@ void SysTick0_Handler( void )
         portYIELD();
     }
     portENABLE_INTERRUPTS();
-    FREE_INT_SP();
 }
 
 /*-----------------------------------------------------------*/
