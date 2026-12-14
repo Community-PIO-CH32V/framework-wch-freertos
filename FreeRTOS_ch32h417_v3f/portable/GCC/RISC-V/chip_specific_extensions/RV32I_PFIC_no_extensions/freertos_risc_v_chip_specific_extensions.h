@@ -56,7 +56,15 @@
 
 #define portasmHAS_SIFIVE_CLINT           0
 #define portasmHAS_MTIME                  0
+/* Save the FPU registers on a task switch whenever the compiler targets the
+ * FPU (-march with "f": __riscv_flen), unless the project sets ARCH_FPU. */
+#ifndef ARCH_FPU
+#if defined(__riscv_flen)
+#define ARCH_FPU 1
+#else
 #define ARCH_FPU 0
+#endif
+#endif
 
 
 #if ARCH_FPU

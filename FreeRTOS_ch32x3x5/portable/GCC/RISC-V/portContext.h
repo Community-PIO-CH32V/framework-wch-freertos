@@ -29,8 +29,14 @@
 #ifndef PORTCONTEXT_H
 #define PORTCONTEXT_H
 
+/* Save the FPU registers on a task switch whenever the compiler targets the
+ * FPU (-march with "f": __riscv_flen), unless FreeRTOSConfig.h sets it. */
 #ifndef configENABLE_FPU
-    #define configENABLE_FPU 0
+    #if defined( __riscv_flen )
+        #define configENABLE_FPU 1
+    #else
+        #define configENABLE_FPU 0
+    #endif
 #endif
 
 #ifndef configENABLE_VPU

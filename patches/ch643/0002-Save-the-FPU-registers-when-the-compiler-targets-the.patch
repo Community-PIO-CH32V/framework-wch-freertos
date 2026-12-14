@@ -1,0 +1,33 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Community-PIO-CH32V <noreply@github.com>
+Date: Sun, 13 Dec 2026 20:48:26 +0100
+Subject: [PATCH] Save the FPU registers when the compiler targets the FPU
+
+WCH's port saves f0-f31 on a task switch only with ARCH_FPU (or, in the
+upstream-style port, configENABLE_FPU) set to 1, and hard-codes it to 0.
+Built for the FPU (-march with "f", e.g. board_build.floating_point = hard), the
+tasks then overwrite each other's floating-point registers: on a CH32V307
+every result of three float tasks was wrong. Default it from the compiler's
+__riscv_flen instead; a project can still set it.
+
+diff --git a/FreeRTOS_ch643/portable/GCC/RISC-V/chip_specific_extensions/RV32I_PFIC_no_extensions/freertos_risc_v_chip_specific_extensions.h b/FreeRTOS_ch643/portable/GCC/RISC-V/chip_specific_extensions/RV32I_PFIC_no_extensions/freertos_risc_v_chip_specific_extensions.h
+index 01f9aa2..03bfbeb 100644
+--- a/FreeRTOS_ch643/portable/GCC/RISC-V/chip_specific_extensions/RV32I_PFIC_no_extensions/freertos_risc_v_chip_specific_extensions.h
++++ b/FreeRTOS_ch643/portable/GCC/RISC-V/chip_specific_extensions/RV32I_PFIC_no_extensions/freertos_risc_v_chip_specific_extensions.h
+@@ -56,8 +56,15 @@
+ 
+ #define portasmHAS_SIFIVE_CLINT 0
+ #define portasmHAS_MTIME 0
+-/* if you want to use FPU, please define ARCH_FPU and enable float point and ABI of gcc */
++/* Save the FPU registers on a task switch whenever the compiler targets the
++ * FPU (-march with "f": __riscv_flen), unless the project sets ARCH_FPU. */
++#ifndef ARCH_FPU
++#if defined(__riscv_flen)
++#define ARCH_FPU 1
++#else
+ #define ARCH_FPU 0
++#endif
++#endif
+ 
+ 
+ #if ARCH_FPU

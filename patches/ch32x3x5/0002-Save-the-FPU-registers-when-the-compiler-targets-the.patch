@@ -1,0 +1,32 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Community-PIO-CH32V <noreply@github.com>
+Date: Sun, 13 Dec 2026 20:48:24 +0100
+Subject: [PATCH] Save the FPU registers when the compiler targets the FPU
+
+WCH's port saves f0-f31 on a task switch only with ARCH_FPU (or, in the
+upstream-style port, configENABLE_FPU) set to 1, and hard-codes it to 0.
+Built for the FPU (-march with "f", e.g. board_build.floating_point = hard), the
+tasks then overwrite each other's floating-point registers: on a CH32V307
+every result of three float tasks was wrong. Default it from the compiler's
+__riscv_flen instead; a project can still set it.
+
+diff --git a/FreeRTOS_ch32x3x5/portable/GCC/RISC-V/portContext.h b/FreeRTOS_ch32x3x5/portable/GCC/RISC-V/portContext.h
+index 95b84dd..db209f5 100644
+--- a/FreeRTOS_ch32x3x5/portable/GCC/RISC-V/portContext.h
++++ b/FreeRTOS_ch32x3x5/portable/GCC/RISC-V/portContext.h
+@@ -29,8 +29,14 @@
+ #ifndef PORTCONTEXT_H
+ #define PORTCONTEXT_H
+ 
++/* Save the FPU registers on a task switch whenever the compiler targets the
++ * FPU (-march with "f": __riscv_flen), unless FreeRTOSConfig.h sets it. */
+ #ifndef configENABLE_FPU
+-    #define configENABLE_FPU 0
++    #if defined( __riscv_flen )
++        #define configENABLE_FPU 1
++    #else
++        #define configENABLE_FPU 0
++    #endif
+ #endif
+ 
+ #ifndef configENABLE_VPU
