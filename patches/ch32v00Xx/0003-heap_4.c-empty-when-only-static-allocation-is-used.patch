@@ -1,0 +1,32 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Community-PIO-CH32V <noreply@github.com>
+Date: Mon, 21 Dec 2026 21:06:15 +0100
+Subject: [PATCH] heap_4.c: empty when only static allocation is used
+
+The platform compiles every file of the port, and heap_4.c stopped the build
+with an #error when FreeRTOSConfig.h sets configSUPPORT_DYNAMIC_ALLOCATION to
+0. Static allocation only makes sense on these chips with 4 to 8 KB RAM, so
+leave the file empty then instead.
+
+diff --git a/FreeRTOS_ch32v00Xx/portable/MemMang/heap_4.c b/FreeRTOS_ch32v00Xx/portable/MemMang/heap_4.c
+index 2676835..c83a272 100644
+--- a/FreeRTOS_ch32v00Xx/portable/MemMang/heap_4.c
++++ b/FreeRTOS_ch32v00Xx/portable/MemMang/heap_4.c
+@@ -46,9 +46,8 @@
+ 
+ #undef MPU_WRAPPERS_INCLUDED_FROM_API_FILE
+ 
+-#if ( configSUPPORT_DYNAMIC_ALLOCATION == 0 )
+-    #error This file must not be used if configSUPPORT_DYNAMIC_ALLOCATION is 0
+-#endif
++/* With only static allocation there is no heap: this file is empty then. */
++#if ( configSUPPORT_DYNAMIC_ALLOCATION != 0 )
+ 
+ /* Block sizes must not get too small. */
+ #define heapMINIMUM_BLOCK_SIZE    ( ( size_t ) ( xHeapStructSize << 1 ) )
+@@ -502,3 +501,5 @@ void vPortGetHeapStats( HeapStats_t * pxHeapStats )
+     }
+     taskEXIT_CRITICAL();
+ }
++
++#endif /* configSUPPORT_DYNAMIC_ALLOCATION */

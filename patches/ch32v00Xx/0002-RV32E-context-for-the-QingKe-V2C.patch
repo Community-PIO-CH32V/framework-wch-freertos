@@ -1,0 +1,147 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Community-PIO-CH32V <noreply@github.com>
+Date: Mon, 21 Dec 2026 21:02:25 +0100
+Subject: [PATCH] RV32E context for the QingKe V2C
+
+WCH has no FreeRTOS port for the CH32V00X (CH32V002/004/005/006/007, CH32M007); the
+CH32X035 port uses x16-x31, which these cores do not have. With
+__riscv_32e, save and restore only x1 and x5-x15 (14 instead of 30 words per
+task), the same register set as the __riscv_32e code of the FreeRTOS kernel's
+own RISC-V port. As there, the stack alignment is 8 bytes.
+
+The part of the interrupt stack that is reserved for the context switch is
+256 instead of 512 bytes: these chips have 4 to 8 KB RAM.
+
+Tick (SysTick), yield (software interrupt) and the interrupt stack stay as in
+the other WCH ports. Tested on a CH32V006F8U6 with WCH's and upstream GCC 15.
+
+diff --git a/FreeRTOS_ch32v00Xx/portable/GCC/RISC-V/portASM.S b/FreeRTOS_ch32v00Xx/portable/GCC/RISC-V/portASM.S
+index 2311996..bda7966 100644
+--- a/FreeRTOS_ch32v00Xx/portable/GCC/RISC-V/portASM.S
++++ b/FreeRTOS_ch32v00Xx/portable/GCC/RISC-V/portASM.S
+@@ -102,7 +102,17 @@ registers must be saved by the portasmSAVE_ADDITIONAL_REGISTERS and
+ portasmRESTORE_ADDITIONAL_REGISTERS macros - which can be defined in a chip
+ specific version of freertos_risc_v_chip_specific_extensions.h.  See the notes
+ at the top of this file. */
+-#define portCONTEXT_SIZE ( 30 * portWORD_SIZE )
++#ifdef __riscv_32e
++	/* RV32E has only x1-x15: mepc, x1, x5-x15, mstatus. */
++	#define portMSTATUS_OFFSET ( 13 * portWORD_SIZE )
++	#define portCONTEXT_SIZE ( 14 * portWORD_SIZE )
++	/* Interrupt stack reserved for vTaskSwitchContext() and what nests on it. */
++	#define portISR_STACK_RESERVE 256
++#else
++	#define portMSTATUS_OFFSET ( 29 * portWORD_SIZE )
++	#define portCONTEXT_SIZE ( 30 * portWORD_SIZE )
++	#define portISR_STACK_RESERVE 512
++#endif
+ 
+ .global xPortStartFirstTask
+ .global SW_Handler
+@@ -128,6 +138,7 @@ SW_Handler:
+ 	store_x x13, 10 * portWORD_SIZE( sp )
+ 	store_x x14, 11 * portWORD_SIZE( sp )
+ 	store_x x15, 12 * portWORD_SIZE( sp )
++#ifndef __riscv_32e
+ 	store_x x16, 13 * portWORD_SIZE( sp )
+ 	store_x x17, 14 * portWORD_SIZE( sp )
+ 	store_x x18, 15 * portWORD_SIZE( sp )
+@@ -144,9 +155,10 @@ SW_Handler:
+ 	store_x x29, 26 * portWORD_SIZE( sp )
+ 	store_x x30, 27 * portWORD_SIZE( sp )
+ 	store_x x31, 28 * portWORD_SIZE( sp )
++#endif
+ 
+ 	csrr t0, mstatus					/* Required for MPIE bit. */
+-	store_x t0, 29 * portWORD_SIZE( sp )
++	store_x t0, portMSTATUS_OFFSET( sp )
+ 
+ 	portasmSAVE_ADDITIONAL_REGISTERS	/* Defined in freertos_risc_v_chip_specific_extensions.h to save any registers unique to the RISC-V implementation. */
+ 
+@@ -173,7 +185,7 @@ processed_source:
+ 	portasmRESTORE_ADDITIONAL_REGISTERS	/* Defined in freertos_risc_v_chip_specific_extensions.h to restore any registers unique to the RISC-V implementation. */
+ 
+ 	/* Load mstatus with the interrupt enable bits used by the task. */
+-	load_x  t0, 29 * portWORD_SIZE( sp )
++	load_x  t0, portMSTATUS_OFFSET( sp )
+ 	csrw mstatus, t0						/* Required for MPIE bit. */
+ 
+ 	load_x  x1, 1 * portWORD_SIZE( sp )
+@@ -188,6 +200,7 @@ processed_source:
+ 	load_x  x13, 10 * portWORD_SIZE( sp )	/* a3 */
+ 	load_x  x14, 11 * portWORD_SIZE( sp )	/* a4 */
+ 	load_x  x15, 12 * portWORD_SIZE( sp )	/* a5 */
++#ifndef __riscv_32e
+ 	load_x  x16, 13 * portWORD_SIZE( sp )	/* a6 */
+ 	load_x  x17, 14 * portWORD_SIZE( sp )	/* a7 */
+ 	load_x  x18, 15 * portWORD_SIZE( sp )	/* s2 */
+@@ -204,6 +217,7 @@ processed_source:
+ 	load_x  x29, 26 * portWORD_SIZE( sp )	/* t4 */
+ 	load_x  x30, 27 * portWORD_SIZE( sp )	/* t5 */
+ 	load_x  x31, 28 * portWORD_SIZE( sp )	/* t6 */
++#endif
+ 	addi sp, sp, portCONTEXT_SIZE
+ 
+ 	mret
+@@ -215,14 +229,14 @@ processed_source:
+ xPortStartFirstTask:
+ 
+ /* if it is an assembly entry code, the SP offset value is determined by the assembly code,
+-but the C code is determined by the compiler, so we subtract 512 here as a reservation.
++but the C code is determined by the compiler, so we subtract portISR_STACK_RESERVE here as a reservation.
+ When entering the interrupt function of C code, the compiler automatically presses the stack
+ into the task stack. We can only change the SP value used by the calling function after switching
+ the interrupt stack.This problem can be solved by modifying the interrupt to the assembly entry,
+-and there is no need to reserve 512 bytes. You only need to switch the interrupt stack at the
++and there is no need to reserve these bytes. You only need to switch the interrupt stack at the
+ beginning of the interrupt function */
+ 	lw t0, xISRStackTop
+-	addi t0, t0, -512
++	addi t0, t0, -portISR_STACK_RESERVE
+     csrw mscratch,t0
+ 
+ 	load_x  sp, pxCurrentTCB			/* Load pxCurrentTCB. */
+@@ -242,6 +256,7 @@ beginning of the interrupt function */
+ 	load_x  x13, 10 * portWORD_SIZE( sp )	/* a3 */
+ 	load_x  x14, 11 * portWORD_SIZE( sp )	/* a4 */
+ 	load_x  x15, 12 * portWORD_SIZE( sp )	/* a5 */
++#ifndef __riscv_32e
+ 	load_x  x16, 13 * portWORD_SIZE( sp )	/* a6 */
+ 	load_x  x17, 14 * portWORD_SIZE( sp )	/* a7 */
+ 	load_x  x18, 15 * portWORD_SIZE( sp )	/* s2 */
+@@ -258,8 +273,9 @@ beginning of the interrupt function */
+ 	load_x  x29, 26 * portWORD_SIZE( sp )	/* t4 */
+ 	load_x  x30, 27 * portWORD_SIZE( sp )	/* t5 */
+ 	load_x  x31, 28 * portWORD_SIZE( sp )	/* t6 */
++#endif
+ 
+-	load_x  x5, 29 * portWORD_SIZE( sp )	/* Initial mstatus into x5 (t0) */
++	load_x  x5, portMSTATUS_OFFSET( sp )	/* Initial mstatus into x5 (t0) */
+ 	addi x5, x5, 0x08						/* Set MIE bit so the first task starts with interrupts enabled - required as returns with ret not eret. */
+ 	csrrw  x0, mstatus, x5					/* Interrupts enabled from here! */
+ 	load_x  x5, 2 * portWORD_SIZE( sp )		/* Initial x5 (t0) value. */
+@@ -343,7 +359,11 @@ pxPortInitialiseStack:
+ 
+ 	addi a0, a0, -portWORD_SIZE
+ 	store_x t0, 0(a0)					/* mstatus onto the stack. */
++#ifdef __riscv_32e
++	addi a0, a0, -(6 * portWORD_SIZE)	/* Space for registers x10-x15. */
++#else
+ 	addi a0, a0, -(22 * portWORD_SIZE)	/* Space for registers x11-x31. */
++#endif
+ 	store_x a2, 0(a0)					/* Task parameters (pvParameters parameter) goes into register X10/a0 on the stack. */
+ 	addi a0, a0, -(6 * portWORD_SIZE)	/* Space for registers x5-x9. */
+ 	store_x x0, 0(a0)					/* Return address onto the stack, could be portTASK_RETURN_ADDRESS */
+diff --git a/FreeRTOS_ch32v00Xx/portable/GCC/RISC-V/portmacro.h b/FreeRTOS_ch32v00Xx/portable/GCC/RISC-V/portmacro.h
+index 9fc7b7e..8da5e28 100644
+--- a/FreeRTOS_ch32v00Xx/portable/GCC/RISC-V/portmacro.h
++++ b/FreeRTOS_ch32v00Xx/portable/GCC/RISC-V/portmacro.h
+@@ -84,6 +84,8 @@ not need to be guarded with a critical section. */
+ #ifdef __riscv64
+ 	#error This is the RV32 port that has not yet been adapted for 64.
+ 	#define portBYTE_ALIGNMENT			16
++#elif defined(__riscv_32e)
++	#define portBYTE_ALIGNMENT			8	/* as in the FreeRTOS kernel's own RV32E support: the ilp32e ABI needs less */
+ #else
+ 	#define portBYTE_ALIGNMENT			16
+ #endif
