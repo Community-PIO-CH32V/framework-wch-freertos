@@ -172,6 +172,178 @@
         }
       ]
     },
+    "ch32v00Xx": {
+      "package": "CH32X035EVT.ZIP",
+      "version": "V2.2",
+      "page": "https://www.wch.cn/downloads/CH32X035EVT_ZIP.html",
+      "page_en": "https://www.wch-ic.com/downloads/CH32X035EVT_ZIP.html",
+      "source": {
+        "kind": "openwch",
+        "repo": "https://github.com/openwch/ch32x035",
+        "commit": "63c94c32dc28e7c90ec8c02a5f7144279edda0da"
+      },
+      "tag": "wch/ch32v00Xx/X035-V2.2",
+      "mirror": [
+        {
+          "from": "EVT/EXAM/FreeRTOS/FreeRTOS_Core/FreeRTOS",
+          "to": "FreeRTOS_ch32v00Xx"
+        }
+      ],
+      "files": [
+        {
+          "path": "FreeRTOS_ch32v00Xx/.gitmodules",
+          "from": "EVT/EXAM/FreeRTOS/FreeRTOS_Core/FreeRTOS/.gitmodules"
+        },
+        {
+          "path": "FreeRTOS_ch32v00Xx/croutine.c",
+          "from": "EVT/EXAM/FreeRTOS/FreeRTOS_Core/FreeRTOS/croutine.c"
+        },
+        {
+          "path": "FreeRTOS_ch32v00Xx/event_groups.c",
+          "from": "EVT/EXAM/FreeRTOS/FreeRTOS_Core/FreeRTOS/event_groups.c"
+        },
+        {
+          "path": "FreeRTOS_ch32v00Xx/include/FreeRTOS.h",
+          "from": "EVT/EXAM/FreeRTOS/FreeRTOS_Core/FreeRTOS/include/FreeRTOS.h"
+        },
+        {
+          "path": "FreeRTOS_ch32v00Xx/include/StackMacros.h",
+          "from": "EVT/EXAM/FreeRTOS/FreeRTOS_Core/FreeRTOS/include/StackMacros.h"
+        },
+        {
+          "path": "FreeRTOS_ch32v00Xx/include/atomic.h",
+          "from": "EVT/EXAM/FreeRTOS/FreeRTOS_Core/FreeRTOS/include/atomic.h"
+        },
+        {
+          "path": "FreeRTOS_ch32v00Xx/include/croutine.h",
+          "from": "EVT/EXAM/FreeRTOS/FreeRTOS_Core/FreeRTOS/include/croutine.h"
+        },
+        {
+          "path": "FreeRTOS_ch32v00Xx/include/deprecated_definitions.h",
+          "from": "EVT/EXAM/FreeRTOS/FreeRTOS_Core/FreeRTOS/include/deprecated_definitions.h"
+        },
+        {
+          "path": "FreeRTOS_ch32v00Xx/include/event_groups.h",
+          "from": "EVT/EXAM/FreeRTOS/FreeRTOS_Core/FreeRTOS/include/event_groups.h"
+        },
+        {
+          "path": "FreeRTOS_ch32v00Xx/include/list.h",
+          "from": "EVT/EXAM/FreeRTOS/FreeRTOS_Core/FreeRTOS/include/list.h"
+        },
+        {
+          "path": "FreeRTOS_ch32v00Xx/include/message_buffer.h",
+          "from": "EVT/EXAM/FreeRTOS/FreeRTOS_Core/FreeRTOS/include/message_buffer.h"
+        },
+        {
+          "path": "FreeRTOS_ch32v00Xx/include/mpu_prototypes.h",
+          "from": "EVT/EXAM/FreeRTOS/FreeRTOS_Core/FreeRTOS/include/mpu_prototypes.h"
+        },
+        {
+          "path": "FreeRTOS_ch32v00Xx/include/mpu_wrappers.h",
+          "from": "EVT/EXAM/FreeRTOS/FreeRTOS_Core/FreeRTOS/include/mpu_wrappers.h"
+        },
+        {
+          "path": "FreeRTOS_ch32v00Xx/include/portable.h",
+          "from": "EVT/EXAM/FreeRTOS/FreeRTOS_Core/FreeRTOS/include/portable.h"
+        },
+        {
+          "path": "FreeRTOS_ch32v00Xx/include/projdefs.h",
+          "from": "EVT/EXAM/FreeRTOS/FreeRTOS_Core/FreeRTOS/include/projdefs.h"
+        },
+        {
+          "path": "FreeRTOS_ch32v00Xx/include/queue.h",
+          "from": "EVT/EXAM/FreeRTOS/FreeRTOS_Core/FreeRTOS/include/queue.h"
+        },
+        {
+          "path": "FreeRTOS_ch32v00Xx/include/semphr.h",
+          "from": "EVT/EXAM/FreeRTOS/FreeRTOS_Core/FreeRTOS/include/semphr.h"
+        },
+        {
+          "path": "FreeRTOS_ch32v00Xx/include/stack_macros.h",
+          "from": "EVT/EXAM/FreeRTOS/FreeRTOS_Core/FreeRTOS/include/stack_macros.h"
+        },
+        {
+          "path": "FreeRTOS_ch32v00Xx/include/stdint.readme",
+          "from": "EVT/EXAM/FreeRTOS/FreeRTOS_Core/FreeRTOS/include/stdint.readme"
+        },
+        {
+          "path": "FreeRTOS_ch32v00Xx/include/stream_buffer.h",
+          "from": "EVT/EXAM/FreeRTOS/FreeRTOS_Core/FreeRTOS/include/stream_buffer.h"
+        },
+        {
+          "path": "FreeRTOS_ch32v00Xx/include/task.h",
+          "from": "EVT/EXAM/FreeRTOS/FreeRTOS_Core/FreeRTOS/include/task.h"
+        },
+        {
+          "path": "FreeRTOS_ch32v00Xx/include/timers.h",
+          "from": "EVT/EXAM/FreeRTOS/FreeRTOS_Core/FreeRTOS/include/timers.h"
+        },
+        {
+          "path": "FreeRTOS_ch32v00Xx/list.c",
+          "from": "EVT/EXAM/FreeRTOS/FreeRTOS_Core/FreeRTOS/list.c"
+        },
+        {
+          "path": "FreeRTOS_ch32v00Xx/portable/Common/mpu_wrappers.c",
+          "from": "EVT/EXAM/FreeRTOS/FreeRTOS_Core/FreeRTOS/portable/Common/mpu_wrappers.c"
+        },
+        {
+          "path": "FreeRTOS_ch32v00Xx/portable/GCC/RISC-V/Documentation.url",
+          "from": "EVT/EXAM/FreeRTOS/FreeRTOS_Core/FreeRTOS/portable/GCC/RISC-V/Documentation.url"
+        },
+        {
+          "path": "FreeRTOS_ch32v00Xx/portable/GCC/RISC-V/chip_specific_extensions/RV32I_PFIC_no_extensions/freertos_risc_v_chip_specific_extensions.h",
+          "from": "EVT/EXAM/FreeRTOS/FreeRTOS_Core/FreeRTOS/portable/GCC/RISC-V/chip_specific_extensions/RV32I_PFIC_no_extensions/freertos_risc_v_chip_specific_extensions.h"
+        },
+        {
+          "path": "FreeRTOS_ch32v00Xx/portable/GCC/RISC-V/chip_specific_extensions/readme.txt",
+          "from": "EVT/EXAM/FreeRTOS/FreeRTOS_Core/FreeRTOS/portable/GCC/RISC-V/chip_specific_extensions/readme.txt"
+        },
+        {
+          "path": "FreeRTOS_ch32v00Xx/portable/GCC/RISC-V/port.c",
+          "from": "EVT/EXAM/FreeRTOS/FreeRTOS_Core/FreeRTOS/portable/GCC/RISC-V/port.c"
+        },
+        {
+          "path": "FreeRTOS_ch32v00Xx/portable/GCC/RISC-V/portASM.S",
+          "from": "EVT/EXAM/FreeRTOS/FreeRTOS_Core/FreeRTOS/portable/GCC/RISC-V/portASM.S"
+        },
+        {
+          "path": "FreeRTOS_ch32v00Xx/portable/GCC/RISC-V/portmacro.h",
+          "from": "EVT/EXAM/FreeRTOS/FreeRTOS_Core/FreeRTOS/portable/GCC/RISC-V/portmacro.h"
+        },
+        {
+          "path": "FreeRTOS_ch32v00Xx/portable/GCC/RISC-V/readme.txt",
+          "from": "EVT/EXAM/FreeRTOS/FreeRTOS_Core/FreeRTOS/portable/GCC/RISC-V/readme.txt"
+        },
+        {
+          "path": "FreeRTOS_ch32v00Xx/portable/MemMang/ReadMe.url",
+          "from": "EVT/EXAM/FreeRTOS/FreeRTOS_Core/FreeRTOS/portable/MemMang/ReadMe.url"
+        },
+        {
+          "path": "FreeRTOS_ch32v00Xx/portable/MemMang/heap_4.c",
+          "from": "EVT/EXAM/FreeRTOS/FreeRTOS_Core/FreeRTOS/portable/MemMang/heap_4.c"
+        },
+        {
+          "path": "FreeRTOS_ch32v00Xx/portable/readme.txt",
+          "from": "EVT/EXAM/FreeRTOS/FreeRTOS_Core/FreeRTOS/portable/readme.txt"
+        },
+        {
+          "path": "FreeRTOS_ch32v00Xx/queue.c",
+          "from": "EVT/EXAM/FreeRTOS/FreeRTOS_Core/FreeRTOS/queue.c"
+        },
+        {
+          "path": "FreeRTOS_ch32v00Xx/stream_buffer.c",
+          "from": "EVT/EXAM/FreeRTOS/FreeRTOS_Core/FreeRTOS/stream_buffer.c"
+        },
+        {
+          "path": "FreeRTOS_ch32v00Xx/tasks.c",
+          "from": "EVT/EXAM/FreeRTOS/FreeRTOS_Core/FreeRTOS/tasks.c"
+        },
+        {
+          "path": "FreeRTOS_ch32v00Xx/timers.c",
+          "from": "EVT/EXAM/FreeRTOS/FreeRTOS_Core/FreeRTOS/timers.c"
+        }
+      ]
+    },
     "ch32v10x": {
       "package": "CH32V103EVT.ZIP",
       "version": "V2.8",
